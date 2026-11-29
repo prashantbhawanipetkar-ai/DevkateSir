@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2F5BFF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%232F5BFF'/%3E%3Ctext x='32' y='43' font-family='Arial' font-size='30' font-weight='700' text-anchor='middle' fill='white'%3ECh%3C/text%3E%3C/svg%3E">
+<title>Teacher Dashboard</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap">
+<style>
+/* Layout: login card, then a header bar with two panes: Lessons (topic list beside the selected topic) and Website details. */
+:root {
+  --bg: #F7F9FF; --surface: #FFFFFF; --tile: #EEF2FF; --ink: #0B1B3A; --muted: #52607D; --line: #E1E7F5;
+  --accent: #2F5BFF; --accent-deep: #1233B8; --accent-ink: #FFFFFF; --accent-soft: #E8EDFF;
+  --warm: #FF7A1A; --warm-soft: #FFF0E3; --warm-text: #B14A00;
+  --danger: #C62828; --danger-soft: #FDE8E8; --good: #1B7F4B; --good-soft: #E3F6EB;
+  --shadow: 0 14px 34px -16px rgba(18, 51, 184, 0.35);
+  --font-display: "Outfit", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  color-scheme: light;
+}
+:root[data-theme="dark"] { color-scheme: light; }
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; padding-inline: max(16px, env(safe-area-inset-left, 0px)) max(16px, env(safe-area-inset-right, 0px)); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--warm); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--font-display); margin: 0; letter-spacing: -0.01em; }
+.wrap { max-width: 1100px; margin-inline: auto; padding-bottom: 60px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font-family: var(--font-display); font-weight: 600; font-size: 15px; padding: 11px 20px; border-radius: 999px; border: 2px solid var(--accent); background: var(--accent); color: var(--accent-ink); cursor: pointer; text-decoration: none; }
+.btn:hover { background: var(--accent-deep); border-color: var(--accent-deep); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.ghost:hover { background: var(--accent-soft); }
+.btn.small { padding: 6px 12px; font-size: 13px; border-width: 1.5px; }
+.btn.danger { background: transparent; border-color: var(--danger); color: var(--danger); }
+.btn.danger:hover, .btn.danger.armed { background: var(--danger); color: #fff; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+input[type="text"], input[type="password"], input[type="url"], textarea, select { width: 100%; font: inherit; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+input[type="file"] { width: 100%; font: inherit; font-size: 14px; }
+textarea { resize: vertical; min-height: 84px; }
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+.field { margin-bottom: 12px; min-width: 0; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hint { font-size: 13px; color: var(--muted); margin: 4px 0 0; }
+
+/* Login */
+.loginbox { min-height: 80vh; display: grid; place-items: center; padding-block: 24px; }
+.logincard { width: 100%; max-width: 420px; background: var(--surface); border: 1px solid var(--line); border-radius: 24px; padding: 28px; box-shadow: var(--shadow); }
+.logincard h1 { font-size: 28px; margin-bottom: 4px; }
+.logincard p { color: var(--muted); margin: 0 0 20px; }
+.err { background: var(--danger-soft); color: var(--danger); border-radius: 12px; padding: 10px 12px; font-size: 14px; font-weight: 500; margin-bottom: 12px; }
+
+/* Header */
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: rgba(255, 255, 255, 0.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding: 12px max(16px, env(safe-area-inset-right, 0px)) 12px max(16px, env(safe-area-inset-left, 0px)); }
+.bar-in { max-width: 1100px; margin-inline: auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; }
+.bar h1 { font-size: 20px; }
+.bar-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.panes { display: inline-flex; gap: 4px; padding: 5px; border-radius: 999px; background: var(--tile); margin: 20px 0 16px; }
+.pane-btn { font: inherit; font-family: var(--font-display); font-weight: 600; font-size: 15px; color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 9px 22px; cursor: pointer; }
+.pane-btn[aria-pressed="true"] { background: var(--accent); color: #fff; }
+
+.toast { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 40; background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 999px; font-weight: 600; box-shadow: var(--shadow); max-width: calc(100vw - 32px); }
+.toast.bad { background: var(--danger); }
+
+/* Lessons pane */
+.cols { display: grid; grid-template-columns: 340px minmax(0, 1fr); gap: 20px; align-items: start; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 20px; box-shadow: var(--shadow); min-width: 0; }
+.box h2 { font-size: 20px; margin-bottom: 12px; }
+.box h3 { font-size: 17px; margin: 18px 0 10px; }
+.seg { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--tile); margin-bottom: 12px; }
+.seg button { font: inherit; font-weight: 600; font-size: 14px; color: var(--muted); background: transparent; border: 0; border-radius: 999px; padding: 7px 16px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.tlist { list-style: none; margin: 0 0 14px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.titem { border: 1.5px solid var(--line); border-radius: 14px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; background: var(--surface); }
+.titem.sel { border-color: var(--accent); background: var(--accent-soft); }
+.titem .name { font-weight: 600; text-align: left; background: none; border: 0; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; padding: 0; overflow-wrap: anywhere; }
+.titem .sub { font-size: 12px; color: var(--muted); }
+.acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.pill { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; padding: 2px 9px; border-radius: 999px; background: var(--good-soft); color: var(--good); }
+.pill.off { background: var(--warm-soft); color: var(--warm-text); }
+.addbox { border-top: 1px dashed var(--line); padding-top: 14px; }
+
+.vitem { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 6px 14px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.vitem:last-child { border-bottom: 0; }
+.vthumb { width: 112px; aspect-ratio: 16 / 9; border-radius: 10px; object-fit: cover; background: linear-gradient(135deg, var(--accent), var(--warm)); display: block; }
+.vmain { min-width: 0; }
+.vtitle { font-weight: 600; overflow-wrap: anywhere; }
+.vmeta { font-size: 13px; color: var(--muted); margin: 2px 0 8px; }
+.vedit { grid-column: 1 / -1; background: var(--tile); border-radius: 14px; padding: 14px; }
+.empty { color: var(--muted); padding: 10px 0; }
+
+.progress { margin-top: 12px; }
+.bar-track { height: 12px; background: var(--tile); border-radius: 999px; overflow: hidden; }
+.bar-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent), var(--warm)); border-radius: 999px; transition: width 0.2s; }
+.ptext { font-size: 13px; color: var(--muted); margin-top: 6px; font-weight: 600; }
+
+@media (max-width: 860px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 520px) { .row2 { grid-template-columns: minmax(0, 1fr); } .vitem { grid-template-columns: 88px minmax(0, 1fr); } .vthumb { width: 88px; } .box { padding: 16px; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="loginbox" id="login" hidden>
+    <form class="logincard" id="loginform">
+      <h1>Teacher login</h1>
+      <p>Only the teacher can open this dashboard.</p>
+      <div class="err" id="login-err" hidden></div>
+      <div class="field"><label for="lu">Username</label><input id="lu" type="text" autocomplete="username" value="sir" required></div>
+      <div class="field"><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required></div>
+      <button class="btn" id="login-btn" type="submit" style="width:100%">Log in</button>
+    </form>
+  </div>
+
+  <div id="app" hidden>
+    <header class="bar"><div class="bar-in">
+      <h1>Teacher dashboard</h1>
+      <div class="bar-actions">
+        <a class="btn ghost small" href="/" target="_blank" rel="noopener">View website</a>
+        <button class="btn ghost small" id="logout" type="button">Log out</button>
+      </div>
+    </div></header>
+
+    <div class="panes" role="group" aria-label="Section">
+      <button class="pane-btn" id="pane-lessons" type="button" aria-pressed="true">Lessons</button>
+      <button class="pane-btn" id="pane-site" type="button" aria-pressed="false">Website details</button>
+    </div>
+
+    <div id="lessons">
+      <div class="cols">
+        <div class="box">
+          <h2>Topics</h2>
+          <div class="seg" id="clsseg" role="group" aria-label="Class"></div>
+          <ul class="tlist" id="tlist"></ul>
+          <form class="addbox" id="addtopic">
+            <h3 style="margin-top:0">Add a topic</h3>
+            <div class="field"><label for="nt-title">Topic name</label><input id="nt-title" type="text" maxlength="120" placeholder="For example: Structure of Atom" required></div>
+            <div class="field"><label for="nt-about">Short description (optional)</label><textarea id="nt-about" maxlength="600" style="min-height:64px"></textarea></div>
+            <button class="btn" type="submit">Add topic</button>
+          </form>
+        </div>
+        <div class="box" id="detail"></div>
+      </div>
+    </div>
+
+    <div id="site" hidden>
+      <div class="box" style="max-width:720px">
+        <h2>Website details</h2>
+        <form id="siteform">
+          <div class="field"><label for="s-name">Teacher name</label><input id="s-name" type="text" maxlength="120"></div>
+          <div class="field"><label for="s-cred">Qualification</label><input id="s-cred" type="text" maxlength="120" placeholder="M.Sc. (Chem) B.Ed."></div>
+          <div class="field"><label for="s-about">About the teacher</label><textarea id="s-about" maxlength="3000" style="min-height:140px"></textarea><p class="hint">Leave an empty line between paragraphs.</p></div>
+          <div class="row2">
+            <div class="field"><label for="s-p1">Phone number 1</label><input id="s-p1" type="text" maxlength="20" inputmode="tel"></div>
+            <div class="field"><label for="s-p2">Phone number 2</label><input id="s-p2" type="text" maxlength="20" inputmode="tel"></div>
+          </div>
+          <div class="field"><label for="s-yt">YouTube channel link (optional)</label><input id="s-yt" type="url" maxlength="300" placeholder="https://www.youtube.com/@yourchannel"><p class="hint">If you add this, a "Watch on YouTube" button shows on the website. Leave empty to hide it.</p></div>
+          <div class="field"><label for="s-photo">Teacher photo</label>
+            <img id="s-photo-prev" alt="" style="display:none;width:120px;height:120px;object-fit:cover;border-radius:16px;margin-bottom:8px">
+            <input id="s-photo" type="file" accept="image/jpeg,image/png,image/webp">
+            <p class="hint">Choose a new photo to replace the current one. Leave empty to keep it.</p></div>
+          <button class="btn" id="site-save" type="submit">Save website details</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" hidden></div>
+
+<script src="/blob-client.js"></script>
+<script>
+(function () {
+  var LIB = { topics: [], settings: {} };
+  var cls = "11th", sel = null, uploading = false, cancelFlag = false;
+  function $(id) { return document.getElementById(id); }
+  function el(tag, c, t) { var e = document.createElement(tag); if (c) e.className = c; if (t != null) e.textContent = t; return e; }
+  function plural(n, w) { return n + " " + w + (n === 1 ? "" : "s"); }
+  function fmtSize(b) { if (!b) return ""; return b > 1073741824 ? (b / 1073741824).toFixed(2) + " GB" : b > 1048576 ? (b / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(b / 1024)) + " KB"; }
+
+  var toastTimer = null;
+  function say(msg, bad) { var t = $("toast"); t.textContent = msg; t.className = "toast" + (bad ? " bad" : ""); t.hidden = false; clearTimeout(toastTimer); toastTimer = setTimeout(function () { t.hidden = true; }, bad ? 7000 : 3200); }
+
+  /* ---------- server calls ---------- */
+  function api(method, path, body) {
+    var opts = { method: method, credentials: "same-origin", headers: { "x-requested-with": "admin" } };
+    if (body !== undefined) { opts.headers["content-type"] = "application/json"; opts.body = JSON.stringify(body); }
+    return fetch(path, opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (r.status === 401 && path !== "/api/admin/login") { showLogin(); throw new Error("Please log in again."); }
+        if (!r.ok) throw new Error(j.error || "Something went wrong. Please try again.");
+        return j;
+      });
+    });
+  }
+  var MIME = { mp4: "video/mp4", m4v: "video/mp4", webm: "video/webm", mov: "video/quicktime", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", pdf: "application/pdf", doc: "application/msword", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", ppt: "application/vnd.ms-powerpoint", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation" };
+  function uuid() {
+    if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+    var h = "0123456789abcdef", o = ""; for (var i = 0; i < 36; i++) o += (i === 8 || i === 13 || i === 18 || i === 23) ? "-" : h[Math.floor(Math.random() * 16)]; return o;
+  }
+  // Sends one file straight from this browser to Vercel Blob. Returns { key: <file address>, size }.
+  function blobUpload(kind, file, onProgress, signal) {
+    var m = /\.([A-Za-z0-9]{1,5})$/.exec(file.name || ""), e = m ? m[1].toLowerCase() : "";
+    if (!MIME[e]) return Promise.reject(new Error(kind === "video" ? "Videos must be MP4, WebM or MOV. Convert other types to MP4 first." : kind === "notes" ? "Notes must be PDF, Word, PowerPoint or a picture." : "Pictures must be JPG, PNG or WebP."));
+    if (!window.VercelBlobClient) return Promise.reject(new Error("The upload helper did not load. Refresh the page and try again."));
+    return VercelBlobClient.upload(kind + "/" + uuid() + "." + e, file, {
+      access: "public", handleUploadUrl: "/api/admin/blob", headers: { "x-requested-with": "admin" },
+      contentType: MIME[e], multipart: file.size > 20 * 1024 * 1024, abortSignal: signal,
+      onUploadProgress: function (p) { if (onProgress) onProgress(p.loaded); }
+    }).then(function (b) { return { key: b.url, size: file.size }; }, function (err) {
+      var msg = String(err && err.message || "");
+      if (err && err.name === "AbortError") throw new Error("Upload cancelled.");
+      if (/client token|401|403|log in/i.test(msg)) throw new Error("The upload was not allowed. Log out, log in again and retry. If it keeps happening, check the file storage step of the setup guide.");
+      throw new Error(msg || "The upload failed. Check the internet and try again.");
+    });
+  }
+  function smallUpload(kind, file) { return blobUpload(kind, file); }
+  function discard(url) { if (url) api("POST", "/api/admin/discard", { url: url }).catch(function () {}); }
+  function load() { return api("GET", "/api/admin/library").then(function (d) { LIB = d; renderAll(); }); }
+
+  /* ---------- login ---------- */
+  function showLogin() { $("app").hidden = true; $("login").hidden = false; }
+  function showApp() { $("login").hidden = true; $("app").hidden = false; return load(); }
+  $("loginform").addEventListener("submit", function (e) {
+    e.preventDefault(); var b = $("login-btn"), er = $("login-err"); er.hidden = true; b.disabled = true; b.textContent = "Checking...";
+    api("POST", "/api/admin/login", { user: $("lu").value, password: $("lp").value }).then(function () { $("lp").value = ""; return showApp(); })
+      .catch(function (x) { er.textContent = x.message; er.hidden = false; })
+      .then(function () { b.disabled = false; b.textContent = "Log in"; });
+  });
+  $("logout").addEventListener("click", function () { api("POST", "/api/admin/logout").then(showLogin, showLogin); });
+  window.addEventListener("beforeunload", function (e) { if (uploading) { e.preventDefault(); e.returnValue = ""; } });
+
+  /* ---------- panes ---------- */
+  function pane(name) {
+    $("lessons").hidden = name !== "lessons"; $("site").hidden = name !== "site";
+    $("pane-lessons").setAttribute("aria-pressed", String(name === "lessons")); $("pane-site").setAttribute("aria-pressed", String(name === "site"));
+  }
+  $("pane-lessons").addEventListener("click", function () { pane("lessons"); });
+  $("pane-site").addEventListener("click", function () { pane("site"); fillSite(); });
+
+  /* ---------- helpers ---------- */
+  function armed(btn, label, action) {
+    var t = null;
+    btn.addEventListener("click", function () {
+      if (btn.classList.contains("armed")) { clearTimeout(t); action(); return; }
+      btn.classList.add("armed"); btn.textContent = "Tap again to confirm";
+      t = setTimeout(function () { btn.classList.remove("armed"); btn.textContent = label; }, 4000);
+    });
+  }
+  function mkBtn(label, cls2, fn) { var b = el("button", "btn small " + (cls2 || "ghost"), label); b.type = "button"; if (fn) b.addEventListener("click", fn); return b; }
+  function topicsOf(c) { return LIB.topics.filter(function (t) { return t.cls === c; }); }
+  function curTopic() { for (var i = 0; i < LIB.topics.length; i++) if (LIB.topics[i].id === sel) return LIB.topics[i]; return null; }
+  function move(list, id, dir) { var ids = list.map(function (x) { return x.id; }), i = ids.indexOf(id), j = i + dir; if (j < 0 || j >= ids.length) return null; var t = ids[i]; ids[i] = ids[j]; ids[j] = t; return ids; }
+  function done(msg) { return function () { say(msg); return load(); }; }
+  function fail(e) { say(e.message || "Something went wrong.", true); }
+
+  /* ---------- topics ---------- */
+  function renderAll() { renderTopics(); renderDetail(); }
+  function renderTopics() {
+    var seg = $("clsseg"); seg.textContent = "";
+    ["11th", "12th"].forEach(function (c) { var b = el("button", null, c); b.type = "button"; b.setAttribute("aria-pressed", String(c === cls)); b.addEventListener("click", function () { cls = c; var f = topicsOf(c)[0]; sel = f ? f.id : null; renderAll(); }); seg.appendChild(b); });
+    var ul = $("tlist"); ul.textContent = "";
+    var list = topicsOf(cls);
+    if (!list.length) ul.appendChild(el("li", "empty", "No topics in " + cls + " yet. Add the first one below."));
+    if (!sel || !list.some(function (t) { return t.id === sel; })) sel = list[0] ? list[0].id : null;
+    list.forEach(function (t) {
+      var li = el("li", "titem" + (t.id === sel ? " sel" : ""));
+      var n = el("button", "name", t.title); n.type = "button"; n.addEventListener("click", function () { sel = t.id; renderAll(); });
+      li.appendChild(n);
+      var sub = el("div", "sub", plural(t.videos.length, "video") + " "); sub.appendChild(el("span", "pill" + (t.published ? "" : " off"), t.published ? "Visible" : "Hidden")); li.appendChild(sub);
+      var a = el("div", "acts");
+      a.appendChild(mkBtn("Up", "ghost", function () { var ids = move(list, t.id, -1); if (ids) api("POST", "/api/admin/topics/order", { ids: ids }).then(load, fail); }));
+      a.appendChild(mkBtn("Down", "ghost", function () { var ids = move(list, t.id, 1); if (ids) api("POST", "/api/admin/topics/order", { ids: ids }).then(load, fail); }));
+      li.appendChild(a); ul.appendChild(li);
+    });
+  }
+  $("addtopic").addEventListener("submit", function (e) {
+    e.preventDefault();
+    api("POST", "/api/admin/topics", { cls: cls, title: $("nt-title").value, about: $("nt-about").value }).then(function (j) { $("nt-title").value = ""; $("nt-about").value = ""; sel = j.id; say("Topic added."); return load(); }).catch(fail);
+  });
+
+  /* ---------- selected topic: details, videos, notes ---------- */
+  function field(id, label, node) { var d = el("div", "field"); var l = el("label", null, label); l.setAttribute("for", id); node.id = id; d.appendChild(l); d.appendChild(node); return d; }
+  function input(type, val, max) { var i = el("input"); i.type = type; i.value = val || ""; if (max) i.maxLength = max; return i; }
+  function select(opts, val) { var s = el("select"); opts.forEach(function (o) { var op = el("option", null, o[1]); op.value = o[0]; s.appendChild(op); }); s.value = val; return s; }
+  var LANG_OPTS = [["", "Not set"], ["English", "English"], ["Hindi", "Hindi"], ["Marathi", "Marathi"]];
+  var TYPE_OPTS = [["Theory", "Theory lesson"], ["Experiment", "Experiment"]];
+
+  function renderDetail() {
+    var box = $("detail"); box.textContent = "";
+    var t = curTopic();
+    if (!t) { box.appendChild(el("h2", null, "Lessons")); box.appendChild(el("p", "empty", "Add a topic on the left, then choose it to upload videos.")); return; }
+
+    box.appendChild(el("h2", null, t.title));
+    box.appendChild(el("p", "hint", t.cls + " Chemistry · " + plural(t.videos.length, "video")));
+
+    // edit topic
+    var f = el("form"); f.className = "addbox"; f.style.marginBottom = "8px";
+    f.appendChild(el("h3", null, "Topic details"));
+    var ti = input("text", t.title, 120), ab = el("textarea"); ab.value = t.about; ab.maxLength = 600; ab.style.minHeight = "64px";
+    var cs = select([["11th", "11th"], ["12th", "12th"]], t.cls);
+    var r = el("div", "row2"); r.appendChild(field("e-title", "Topic name", ti)); r.appendChild(field("e-cls", "Class", cs)); f.appendChild(r);
+    f.appendChild(field("e-about", "Short description", ab));
+    var acts = el("div", "acts");
+    var sv = el("button", "btn small", "Save topic"); sv.type = "submit"; acts.appendChild(sv);
+    acts.appendChild(mkBtn(t.published ? "Hide from students" : "Show to students", "ghost", function () { api("PUT", "/api/admin/topics/" + t.id, { cls: t.cls, title: t.title, about: t.about, published: !t.published }).then(done(t.published ? "Topic hidden." : "Topic is visible."), fail); }));
+    var del = mkBtn("Delete topic and its videos", "danger"); armed(del, "Delete topic and its videos", function () { api("DELETE", "/api/admin/topics/" + t.id).then(function () { sel = null; say("Topic deleted."); return load(); }, fail); }); acts.appendChild(del);
+    f.appendChild(acts);
+    f.addEventListener("submit", function (e) { e.preventDefault(); api("PUT", "/api/admin/topics/" + t.id, { cls: cs.value, title: ti.value, about: ab.value, published: t.published }).then(function () { cls = cs.value; say("Saved."); return load(); }).catch(fail); });
+    box.appendChild(f);
+
+    // videos
+    box.appendChild(el("h3", null, "Videos in this topic"));
+    if (!t.videos.length) box.appendChild(el("p", "empty", "No videos yet. Upload the first one below."));
+    t.videos.forEach(function (v) { box.appendChild(videoItem(t, v)); });
+    box.appendChild(uploadForm(t));
+
+    // notes
+    box.appendChild(el("h3", null, "Notes and files"));
+    if (!t.notes.length) box.appendChild(el("p", "empty", "No notes yet. You can add PDF notes for students to download."));
+    t.notes.forEach(function (n) {
+      var row = el("div", "titem"); row.style.marginBottom = "8px";
+      row.appendChild(el("div", "name", n.title)); row.appendChild(el("div", "sub", fmtSize(n.size)));
+      var a = el("div", "acts"); var open = el("a", "btn ghost small", "Open"); open.href = n.url; open.target = "_blank"; open.rel = "noopener"; a.appendChild(open);
+      var d = mkBtn("Delete", "danger"); armed(d, "Delete", function () { api("DELETE", "/api/admin/notes/" + n.id).then(done("Notes deleted."), fail); }); a.appendChild(d);
+      row.appendChild(a); box.appendChild(row);
+    });
+    box.appendChild(notesForm(t));
+  }
+
+  function videoItem(t, v) {
+    var item = el("div", "vitem");
+    if (v.thumb) { var im = el("img", "vthumb"); im.src = v.thumb; im.alt = ""; item.appendChild(im); } else item.appendChild(el("div", "vthumb"));
+    var main = el("div", "vmain");
+    main.appendChild(el("div", "vtitle", v.title));
+    var meta = el("div", "vmeta", [v.lang, v.type, v.dur, fmtSize(v.size)].filter(Boolean).join(" · ") + " "); meta.appendChild(el("span", "pill" + (v.published ? "" : " off"), v.published ? "Visible" : "Hidden")); main.appendChild(meta);
+    var a = el("div", "acts");
+    a.appendChild(mkBtn("Up", "ghost", function () { var ids = move(t.videos, v.id, -1); if (ids) api("POST", "/api/admin/videos/order", { topicId: t.id, ids: ids }).then(load, fail); }));
+    a.appendChild(mkBtn("Down", "ghost", function () { var ids = move(t.videos, v.id, 1); if (ids) api("POST", "/api/admin/videos/order", { topicId: t.id, ids: ids }).then(load, fail); }));
+    var w = el("a", "btn ghost small", "Watch"); w.href = v.src; w.target = "_blank"; w.rel = "noopener"; a.appendChild(w);
+    a.appendChild(mkBtn("Edit", "ghost", function () { var ex = item.querySelector(".vedit"); if (ex) { ex.remove(); return; } item.appendChild(editVideo(t, v)); }));
+    a.appendChild(mkBtn(v.published ? "Hide" : "Show", "ghost", function () { api("PUT", "/api/admin/videos/" + v.id, { title: v.title, description: v.description, lang: v.lang, type: v.type, published: !v.published }).then(done(v.published ? "Video hidden." : "Video is visible."), fail); }));
+    var d = mkBtn("Delete", "danger"); armed(d, "Delete", function () { api("DELETE", "/api/admin/videos/" + v.id).then(done("Video deleted."), fail); }); a.appendChild(d);
+    main.appendChild(a); item.appendChild(main);
+    return item;
+  }
+
+  function editVideo(t, v) {
+    var f = el("form", "vedit");
+    var ti = input("text", v.title, 160), de = el("textarea"); de.value = v.description; de.maxLength = 2000;
+    var lg = select(LANG_OPTS, v.lang), ty = select(TYPE_OPTS, v.type), th = input("file"); th.accept = "image/jpeg,image/png,image/webp";
+    f.appendChild(field("ev-t" + v.id, "Title", ti)); f.appendChild(field("ev-d" + v.id, "Description", de));
+    var r = el("div", "row2"); r.appendChild(field("ev-l" + v.id, "Language", lg)); r.appendChild(field("ev-y" + v.id, "Type", ty)); f.appendChild(r);
+    f.appendChild(field("ev-i" + v.id, "Replace cover picture (optional)", th));
+    var s = el("button", "btn small", "Save changes"); s.type = "submit"; f.appendChild(s);
+    f.addEventListener("submit", function (e) {
+      e.preventDefault(); s.disabled = true;
+      var step = th.files[0] ? smallUpload("thumb", th.files[0]) : Promise.resolve(null);
+      step.then(function (up) { var b = { title: ti.value, description: de.value, lang: lg.value, type: ty.value, published: v.published }; if (up) b.thumbKey = up.key; return api("PUT", "/api/admin/videos/" + v.id, b); }).then(done("Saved.")).catch(function (x) { s.disabled = false; fail(x); });
+    });
+    return f;
+  }
+
+  /* ---------- reading a video file in the browser: length and a cover picture ---------- */
+  function inspectVideo(file) {
+    return new Promise(function (resolve, reject) {
+      var url = URL.createObjectURL(file), v = document.createElement("video"), finished = false;
+      v.muted = true; v.preload = "metadata"; v.playsInline = true;
+      function end(r, err) { if (finished) return; finished = true; clearTimeout(timer); URL.revokeObjectURL(url); err ? reject(err) : resolve(r); }
+      var timer = setTimeout(function () { end({ duration: v.duration && isFinite(v.duration) ? Math.round(v.duration) : 0, thumb: null }); }, 15000);
+      v.onerror = function () { end(null, new Error("This browser cannot play that video file. Please convert it to MP4 (H.264) and try again.")); };
+      v.onloadedmetadata = function () { try { v.currentTime = Math.min(2, (v.duration || 2) / 2); } catch (e) { end({ duration: Math.round(v.duration || 0), thumb: null }); } };
+      v.onseeked = function () {
+        try {
+          var w = 640, h = Math.round(w * (v.videoHeight || 360) / (v.videoWidth || 640)), c = document.createElement("canvas"); c.width = w; c.height = h;
+          c.getContext("2d").drawImage(v, 0, 0, w, h);
+          c.toBlob(function (b) { end({ duration: Math.round(v.duration || 0), thumb: b }); }, "image/jpeg", 0.82);
+        } catch (e) { end({ duration: Math.round(v.duration || 0), thumb: null }); }
+      };
+      v.src = url;
+    });
+  }
+
+  /* ---------- uploading a video ---------- */
+  function uploadForm(t) {
+    var f = el("form", "addbox");
+    f.appendChild(el("h3", null, "Upload a new video"));
+    var fi = input("file"); fi.accept = "video/mp4,video/webm,video/quicktime,.mp4,.m4v,.webm,.mov";
+    var ti = input("text", "", 160), de = el("textarea"); de.maxLength = 2000; de.placeholder = "What does this lesson cover?";
+    var lg = select(LANG_OPTS, ""), ty = select(TYPE_OPTS, "Theory");
+    f.appendChild(field("u-file", "Video file from your computer (MP4 is best)", fi));
+    f.appendChild(field("u-title", "Title", ti)); f.appendChild(field("u-desc", "Description", de));
+    var r = el("div", "row2"); r.appendChild(field("u-lang", "Language", lg)); r.appendChild(field("u-type", "Type", ty)); f.appendChild(r);
+    fi.addEventListener("change", function () { if (fi.files[0] && !ti.value) ti.value = fi.files[0].name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim(); });
+    var acts = el("div", "acts"), go = el("button", "btn", "Upload video"); go.type = "submit"; acts.appendChild(go);
+    var cancel = mkBtn("Cancel upload", "danger", function () { cancelFlag = true; }); cancel.hidden = true; acts.appendChild(cancel); f.appendChild(acts);
+    var prog = el("div", "progress"); prog.hidden = true; var track = el("div", "bar-track"), fill = el("div", "bar-fill"); track.appendChild(fill); prog.appendChild(track);
+    var pt = el("div", "ptext"); prog.appendChild(pt); f.appendChild(prog);
+    f.appendChild(el("p", "hint", "Keep this page open until the upload finishes. Large videos can take a while."));
+
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var file = fi.files[0];
+      if (uploading) return;
+      if (!file) { say("Please choose a video file first.", true); return; }
+      if (!ti.value.trim()) { say("Please type a title.", true); return; }
+      uploading = true; cancelFlag = false; go.disabled = true; cancel.hidden = false; prog.hidden = false; fill.style.width = "0%"; pt.textContent = "Reading the video...";
+      var info = null, vurl = null, turl = null, ctl = (window.AbortController ? new AbortController() : null);
+      cancel.onclick = function () { cancelFlag = true; if (ctl) ctl.abort(); };
+      function setP(loaded) { var d = Math.min(file.size, loaded || 0); fill.style.width = (d / file.size * 100).toFixed(1) + "%"; pt.textContent = "Uploading " + fmtSize(d) + " of " + fmtSize(file.size) + " (" + Math.floor(d / file.size * 100) + "%)"; }
+      inspectVideo(file).then(function (i) { info = i; return blobUpload("video", file, setP, ctl && ctl.signal); })
+        .then(function (u) { vurl = u.key; pt.textContent = "Finishing..."; return info.thumb ? blobUpload("thumb", new File([info.thumb], "cover.jpg", { type: "image/jpeg" })).catch(function () { return null; }) : null; })
+        .then(function (th) { turl = th ? th.key : ""; return api("POST", "/api/admin/videos", { topicId: t.id, title: ti.value, description: de.value, lang: lg.value, type: ty.value, duration: info.duration, videoKey: vurl, thumbKey: turl, size: file.size }); })
+        .then(function () { uploading = false; say("Video uploaded. Students can watch it now."); return load(); })
+        .catch(function (err) {
+          uploading = false; go.disabled = false; cancel.hidden = true; prog.hidden = true;
+          discard(vurl); discard(turl);
+          fail(err);
+        });
+    });
+    return f;
+  }
+
+  function notesForm(t) {
+    var f = el("form", "addbox");
+    var ti = input("text", "", 160), fi = input("file"); fi.accept = ".pdf,.doc,.docx,.ppt,.pptx,image/jpeg,image/png";
+    f.appendChild(field("n-title", "Notes title", ti)); f.appendChild(field("n-file", "File (PDF is best, up to 90 MB)", fi));
+    var b = el("button", "btn small", "Add notes"); b.type = "submit"; f.appendChild(b);
+    f.addEventListener("submit", function (e) {
+      e.preventDefault(); var file = fi.files[0];
+      if (!file || !ti.value.trim()) { say("Please type a title and choose a file.", true); return; }
+      b.disabled = true;
+      smallUpload("notes", file).then(function (u) { return api("POST", "/api/admin/notes", { topicId: t.id, title: ti.value, fileKey: u.key, size: u.size }); }).then(done("Notes added.")).catch(function (x) { b.disabled = false; fail(x); });
+    });
+    return f;
+  }
+
+  /* ---------- website details ---------- */
+  function fillSite() {
+    var s = LIB.settings || {};
+    $("s-name").value = s.name || ""; $("s-cred").value = s.cred || ""; $("s-about").value = s.about || "";
+    $("s-p1").value = s.phone1 || ""; $("s-p2").value = s.phone2 || ""; $("s-yt").value = s.channelUrl || "";
+    var p = $("s-photo-prev"); if (s.photo) { p.src = s.photo; p.style.display = "block"; } else p.style.display = "none";
+  }
+  $("siteform").addEventListener("submit", function (e) {
+    e.preventDefault(); var b = $("site-save"), file = $("s-photo").files[0]; b.disabled = true;
+    var step = file ? smallUpload("photo", file) : Promise.resolve(null);
+    step.then(function (u) {
+      var body = { name: $("s-name").value, cred: $("s-cred").value, about: $("s-about").value, phone1: $("s-p1").value, phone2: $("s-p2").value, channelUrl: $("s-yt").value };
+      if (u) body.photo = u.key;
+      return api("PUT", "/api/admin/settings", body);
+    }).then(function () { $("s-photo").value = ""; say("Website details saved."); return load().then(fillSite); }).catch(fail).then(function () { b.disabled = false; });
+  });
+
+  /* ---------- start ---------- */
+  api("GET", "/api/admin/me").then(showApp, showLogin);
+})();
+</script>
+
+</body>
+</html>
