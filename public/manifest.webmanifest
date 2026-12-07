@@ -1,0 +1,26 @@
+{
+  "id": "/",
+  "name": "Devkatte Sir Chemistry",
+  "short_name": "Devkatte Chemistry",
+  "description": "11th and 12th Chemistry lessons in English, Hindi and Marathi.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F7F9FF",
+  "theme_color": "#2F5BFF",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
