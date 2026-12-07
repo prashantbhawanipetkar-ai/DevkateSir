@@ -192,14 +192,14 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
     if (body !== undefined) { opts.headers["content-type"] = "application/json"; opts.body = JSON.stringify(body); }
     return fetch(path, opts).then(function (r) {
       return r.text().then(function (raw) {
-        var j = {};
-        try { j = raw ? JSON.parse(raw) : {}; } catch (e) {}
+        var j = {}, parsed = false;
+        try { j = raw ? JSON.parse(raw) : {}; parsed = !!raw; } catch (e) {}
         if (r.status === 401 && path !== "/api/admin/login") { showLogin(); throw new Error("Please log in again."); }
         if (!r.ok) {
           var detail = j.error || ("The server returned HTTP " + r.status + (r.statusText ? " " + r.statusText : "") + ".");
           throw new Error(detail);
         }
-        if (raw && !j) throw new Error("The server returned an unexpected response. Please refresh and try again.");
+        if (raw && !parsed) throw new Error("The server returned an unexpected response. Please refresh and try again.");
         return j;
       });
     }).catch(function (e) {
