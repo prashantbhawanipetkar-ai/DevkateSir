@@ -25,13 +25,7 @@
   var isInstalled = window.matchMedia("(display-mode: standalone)").matches ||
     window.navigator.standalone === true;
   var deferredPrompt = null;
-  var dismissedUntil = 0;
-
-  try {
-    dismissedUntil = Number(localStorage.getItem("devkatte-install-dismissed-until") || 0);
-  } catch (error) {}
-
-  if (isInstalled || dismissedUntil > Date.now()) return;
+  if (isInstalled) return;
 
   function showGuide(title, message) {
     guideTitle.textContent = title;
@@ -99,14 +93,12 @@
 
   closeButton.addEventListener("click", function () {
     card.hidden = true;
-    try {
-      localStorage.setItem("devkatte-install-dismissed-until", String(Date.now() + 14 * 24 * 60 * 60 * 1000));
-    } catch (error) {}
+    // Dismiss only for the current page view; install help can be opened again later.
   });
 
   window.addEventListener("appinstalled", function () {
     card.hidden = true;
     deferredPrompt = null;
-    try { localStorage.removeItem("devkatte-install-dismissed-until"); } catch (error) {}
+    // Installation complete; the banner is hidden for this installed app.
   });
 })();

@@ -1,10 +1,11 @@
 /* Small offline shell for the public Chemistry website.
    Lesson data and videos stay network-only so old content is never shown as current. */
-const CACHE_NAME = "devkatte-chemistry-shell-v1";
+const CACHE_NAME = "devkatte-chemistry-shell-v2";
 const SHELL_FILES = [
   "/",
   "/manifest.webmanifest",
   "/icons/icon-192.png",
+  "/icons/icon-512.png",
   "/icons/icon.svg"
 ];
 
