@@ -282,6 +282,7 @@ button.vcard { font: inherit; color: inherit; text-align: left; cursor: pointer;
 }
 </style>
 <link rel="stylesheet" href="/mobile.css">
+<link rel="stylesheet" href="/chemistry-experience.css">
 </head>
 <body>
 
@@ -333,6 +334,61 @@ button.vcard { font: inherit; color: inherit; text-align: left; cursor: pointer;
       <div><dt>Languages</dt><dd>English, Hindi, Marathi</dd></div>
       <div><dt>Teacher</dt><dd id="fact-cred">M.Sc. (Chemistry), B.Ed.</dd></div>
     </dl>
+  </section>
+
+  <section class="chemistry-showcase" id="chemistry-showcase" aria-labelledby="showcase-title">
+    <div class="showcase-heading">
+      <div class="eyebrow">See chemistry in action</div>
+      <h2 class="h2" id="showcase-title">Step inside the world of Chemistry</h2>
+      <p class="sec-sub">Real laboratory moments, fascinating reactions and visual learning for 11th and 12th standard.</p>
+    </div>
+    <div class="chem-carousel" data-chem-carousel aria-roledescription="carousel" aria-label="Chemistry learning gallery">
+      <div class="chem-carousel-track">
+        <article class="chem-slide is-active" aria-hidden="false">
+          <img src="https://images.unsplash.com/photo-1758685734153-132c8620c1bd?auto=format&amp;fit=crop&amp;fm=jpg&amp;ixid=NHwxMjA3fDA%3D&amp;ixlib=rb-4.1.0&amp;q=60&amp;w=3000" alt="Student in a lab coat carrying out a chemistry experiment with a teacher" fetchpriority="high" decoding="async">
+          <div class="chem-slide-shade"></div>
+          <div class="chem-slide-copy">
+            <span class="chem-kicker">LEARN BY DOING</span>
+            <h3>Don't just read chemistry. See it happen.</h3>
+            <p>Bring concepts to life with practical demonstrations and clear explanations.</p>
+            <a class="chem-slide-cta" href="#topics">Explore lessons <span aria-hidden="true">→</span></a>
+            <a class="chem-photo-credit" href="https://unsplash.com/photos/children-in-lab-coats-conduct-a-science-experiment-v7ZYNP7X0a0" target="_blank" rel="noopener">Photo: Vitaly Gariev / Unsplash</a>
+          </div>
+        </article>
+        <article class="chem-slide" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1748261347902-451fb437e8fb?auto=format&amp;fit=crop&amp;fm=jpg&amp;ixid=NHwxMjA3fDA%3D&amp;ixlib=rb-4.1.0&amp;q=60&amp;w=3000" alt="Scientist using a pipette with laboratory glassware during an experiment" loading="lazy" decoding="async">
+          <div class="chem-slide-shade"></div>
+          <div class="chem-slide-copy">
+            <span class="chem-kicker">EXPERIMENTS MADE CLEAR</span>
+            <h3>Discover the science behind every reaction.</h3>
+            <p>Watch the apparatus, observe the changes and understand the chemistry step by step.</p>
+            <a class="chem-slide-cta" href="#learn">Why visual learning works <span aria-hidden="true">→</span></a>
+            <a class="chem-photo-credit" href="https://unsplash.com/photos/laboratory-glassware-is-seen-in-a-scientific-experiment-H_w_0xZwZ0w" target="_blank" rel="noopener">Photo: Nathan Rimoux / Unsplash</a>
+          </div>
+        </article>
+        <article class="chem-slide" aria-hidden="true">
+          <img src="https://images.unsplash.com/photo-1742137587486-fdef8cdd25bd?auto=format&amp;fit=crop&amp;fm=jpg&amp;ixid=NHwxMjA3fDA%3D&amp;ixlib=rb-4.1.0&amp;q=60&amp;w=3000" alt="Colorful chemistry laboratory glassware and scientific equipment" loading="lazy" decoding="async">
+          <div class="chem-slide-shade"></div>
+          <div class="chem-slide-copy">
+            <span class="chem-kicker">11TH &amp; 12TH CHEMISTRY</span>
+            <h3>Every chapter opens a new discovery.</h3>
+            <p>Follow topic-wise lessons in English, Hindi or Marathi, at your own pace.</p>
+            <a class="chem-slide-cta" href="#topics">Find your next topic <span aria-hidden="true">→</span></a>
+            <a class="chem-photo-credit" href="https://unsplash.com/photos/laboratory-glassware-and-equipment-sit-on-a-counter-QJHS9_k-c1c" target="_blank" rel="noopener">Photo: Egor Myznik / Unsplash</a>
+          </div>
+        </article>
+      </div>
+      <div class="chem-carousel-controls">
+        <button class="chem-carousel-arrow" type="button" data-carousel-prev aria-label="Previous chemistry photo">‹</button>
+        <div class="chem-carousel-dots" role="group" aria-label="Choose a chemistry photo">
+          <button type="button" class="is-active" data-carousel-dot="0" aria-label="Show photo 1" aria-pressed="true"></button>
+          <button type="button" data-carousel-dot="1" aria-label="Show photo 2" aria-pressed="false"></button>
+          <button type="button" data-carousel-dot="2" aria-label="Show photo 3" aria-pressed="false"></button>
+        </div>
+        <span class="chem-carousel-count" aria-live="polite">01 / 03</span>
+        <button class="chem-carousel-arrow" type="button" data-carousel-next aria-label="Next chemistry photo">›</button>
+      </div>
+    </div>
   </section>
 
   <section id="latest" aria-labelledby="latest-h" hidden>
@@ -685,6 +741,7 @@ button.vcard { font: inherit; color: inherit; text-align: left; cursor: pointer;
 })();
 </script>
 
+<script src="/chemistry-carousel.js" defer></script>
 <script src="/pwa.js" defer></script>
 </body>
 </html>
