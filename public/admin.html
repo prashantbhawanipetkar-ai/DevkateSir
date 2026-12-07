@@ -112,7 +112,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
       <h1>Teacher login</h1>
       <p>Only the teacher can open this dashboard.</p>
       <div class="err" id="login-err" hidden></div>
-      <div class="field"><label for="lu">Username</label><input id="lu" type="text" autocomplete="username" value="sir" required></div>
+      <div class="field"><label for="lu">Username</label><input id="lu" type="text" autocomplete="username" value="sir" required><p class="hint">Default username: <strong>sir</strong>. Use a different username only if the teacher's custom ADMIN_USER value was configured in Vercel.</p></div>
       <div class="field"><label for="lp">Password</label><input id="lp" type="password" autocomplete="current-password" required></div>
       <button class="btn" id="login-btn" type="submit" style="width:100%">Log in</button>
     </form>
@@ -191,11 +191,20 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
     var opts = { method: method, credentials: "same-origin", headers: { "x-requested-with": "admin" } };
     if (body !== undefined) { opts.headers["content-type"] = "application/json"; opts.body = JSON.stringify(body); }
     return fetch(path, opts).then(function (r) {
-      return r.json().catch(function () { return {}; }).then(function (j) {
+      return r.text().then(function (raw) {
+        var j = {};
+        try { j = raw ? JSON.parse(raw) : {}; } catch (e) {}
         if (r.status === 401 && path !== "/api/admin/login") { showLogin(); throw new Error("Please log in again."); }
-        if (!r.ok) throw new Error(j.error || "Something went wrong. Please try again.");
+        if (!r.ok) {
+          var detail = j.error || ("The server returned HTTP " + r.status + (r.statusText ? " " + r.statusText : "") + ".");
+          throw new Error(detail);
+        }
+        if (raw && !j) throw new Error("The server returned an unexpected response. Please refresh and try again.");
         return j;
       });
+    }).catch(function (e) {
+      if (e && e.name === "TypeError") throw new Error("Could not contact the login service. Check your connection and refresh the page.");
+      throw e;
     });
   }
   var MIME = { mp4: "video/mp4", m4v: "video/mp4", webm: "video/webm", mov: "video/quicktime", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", pdf: "application/pdf", doc: "application/msword", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", ppt: "application/vnd.ms-powerpoint", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation" };
