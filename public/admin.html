@@ -107,7 +107,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 <body>
 
 <div class="wrap">
-  <div class="loginbox" id="login" hidden>
+  <div class="loginbox" id="login">
     <form class="logincard" id="loginform">
       <h1>Teacher login</h1>
       <p>Only the teacher can open this dashboard.</p>
@@ -474,15 +474,18 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
   });
 
   /* ---------- start ---------- */
-  api("GET", "/api/admin/me").then(showApp, function (x) {
-    showLogin();
-    // An expected 401 simply means there is no active teacher session yet.
-    // Other errors indicate a setup, network or server problem and should be visible.
-    if (x && x.message && x.message !== "Please log in again.") {
-      var er = $("login-err");
-      er.textContent = x.message;
-      er.hidden = false;
-    }
+  // Always show the login form on a fresh visit. Clear any previous browser
+  // session first so another person using this device cannot inherit it.
+  showLogin();
+  var loginButton = $("login-btn");
+  loginButton.disabled = true;
+  api("POST", "/api/admin/logout").then(function () {
+    loginButton.disabled = false;
+  }, function (x) {
+    loginButton.disabled = false;
+    var er = $("login-err");
+    er.textContent = x && x.message ? x.message : "Could not prepare the login session. Refresh and try again.";
+    er.hidden = false;
   });
 })();
 </script>
