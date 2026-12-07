@@ -290,7 +290,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
   }
   $("addtopic").addEventListener("submit", function (e) {
     e.preventDefault();
-    api("POST", "/api/admin/topics", { cls: cls, title: $("nt-title").value, about: $("nt-about").value }).then(function (j) { $("nt-title").value = ""; $("nt-about").value = ""; sel = j.id; say("Topic added."); return load(); }).catch(fail);
+    api("POST", "/api/admin/topics", { cls: cls, title: $("nt-title").value, about: $("nt-about").value }).then(function (j) { $("nt-title").value = ""; $("nt-about").value = ""; sel = j.id; return load().then(function () { say("Topic added. Choose its first video below."); var upload = $("detail").querySelector(".video-upload-form"); if (upload) { upload.scrollIntoView({ behavior: "smooth", block: "center" }); var fileInput = upload.querySelector("input[type=file]"); if (fileInput) fileInput.focus({ preventScroll: true }); } }); }).catch(fail);
   });
 
   /* ---------- selected topic: details, videos, notes ---------- */
@@ -403,8 +403,8 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
 
   /* ---------- uploading a video ---------- */
   function uploadForm(t) {
-    var f = el("form", "addbox");
-    f.appendChild(el("h3", null, "Upload a new video"));
+    var f = el("form", "addbox video-upload-form");
+    f.appendChild(el("h3", null, t.videos.length ? "Upload another video" : "Add the first video to this topic"));
     var fi = input("file"); fi.accept = "video/mp4,video/webm,video/quicktime,.mp4,.m4v,.webm,.mov";
     var ti = input("text", "", 160), de = el("textarea"); de.maxLength = 2000; de.placeholder = "What does this lesson cover?";
     var lg = select(LANG_OPTS, ""), ty = select(TYPE_OPTS, "Theory");
