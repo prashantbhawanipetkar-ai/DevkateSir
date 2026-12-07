@@ -1,0 +1,151 @@
+/* Chemistry-first visual refresh. Isolated from app logic and existing layout. */
+:root {
+  --bg: #f7f5ff;
+  --surface: #ffffff;
+  --tile: #f0edff;
+  --ink: #17143b;
+  --muted: #5d5b7b;
+  --line: #e4e0f5;
+  --accent: #6246ea;
+  --accent-deep: #3823b6;
+  --accent-soft: #eeeaff;
+  --warm: #ff8a38;
+  --warm-soft: #fff0e5;
+  --warm-text: #a74708;
+  --shadow: 0 18px 46px -22px rgba(65, 43, 158, .32);
+}
+body {
+  background:
+    radial-gradient(ellipse at 8% 12%, rgba(120, 92, 255, .09), transparent 28rem),
+    radial-gradient(ellipse at 92% 42%, rgba(255, 151, 78, .08), transparent 26rem),
+    var(--bg);
+}
+.nav { border-bottom-color: rgba(98,70,234,.13); box-shadow: 0 8px 26px rgba(43,31,105,.045); }
+.logo { background: linear-gradient(135deg,#6246ea 0%,#9a55e8 52%,#ff8a38 100%); }
+.brand b { color: #6546e9; }
+.btn:not(.glass) { box-shadow: 0 8px 20px rgba(74,54,194,.18); }
+.btn.warm { color: #381b08; box-shadow: 0 8px 20px rgba(255,138,56,.25); }
+.hero { box-shadow: 0 24px 58px -28px rgba(28,42,147,.7); }
+.h2 { letter-spacing: -.035em; }
+section[id]:not(.hero) > .h2,
+.showcase-heading .h2 { position: relative; }
+section[id]:not(.hero) > .h2::after,
+.showcase-heading .h2::after {
+  content: ""; display: block; width: 54px; height: 4px; margin-top: 10px;
+  border-radius: 99px; background: linear-gradient(90deg,#6246ea,#ff8a38);
+}
+.tile {
+  border-color: #e5e0fb;
+  background: linear-gradient(145deg,#fff 0%,#f5f2ff 100%);
+  box-shadow: 0 10px 28px rgba(62,46,147,.07);
+}
+.tile:hover { border-color: #9b8cf2; box-shadow: 0 15px 32px rgba(79,59,181,.15); }
+.tile[aria-pressed="true"] { border-color: #765ce9; background: linear-gradient(145deg,#f1edff,#fff8f1); }
+.tabs { background: #eeebfb; border: 1px solid #e1dcf6; }
+.tab[aria-pressed="true"] { background: linear-gradient(135deg,#6246ea,#8a59e8); }
+.panel, .results, .vcard, .about, .card { box-shadow: 0 14px 34px rgba(55,43,125,.08); }
+.panel { border-color: #e6e1f6; }
+.pill[aria-pressed="true"] { background: linear-gradient(135deg,#6246ea,#8a59e8); }
+.vcard { border: 1px solid #e8e2fa; }
+.vplay { background: linear-gradient(135deg,rgba(75,49,197,.92),rgba(20,39,115,.88)); }
+.class-badge { color: #4930c5; background: #eeeaff; }
+.duration-badge { color: #a74708; background: #fff0e5; }
+.feature { border: 1px solid rgba(98,70,234,.12); box-shadow: 0 16px 40px rgba(55,43,125,.08); }
+.about { border-color: #e6e1f6; background: linear-gradient(145deg,#fff,#f7f4ff); }
+.card { border-color: #e6e1f6; background: linear-gradient(145deg,#fff,#f8f6ff); }
+.notice { border: 1px solid rgba(255,138,56,.2); }
+
+/* Photo-led, accessible chemistry carousel */
+.chemistry-showcase { display: grid; gap: 18px; }
+.showcase-heading { max-width: 720px; }
+.showcase-heading .eyebrow { color: #6849e8; }
+.showcase-heading .h2 { margin: 5px 0 8px; }
+.showcase-heading .sec-sub { margin-bottom: 0; }
+.chem-carousel {
+  position: relative; overflow: hidden; isolation: isolate;
+  border-radius: 28px; background: #17143b;
+  box-shadow: 0 24px 58px -24px rgba(40,28,117,.42);
+}
+.chem-carousel-track { position: relative; min-height: 430px; height: clamp(390px, 46vw, 540px); }
+.chem-slide {
+  position: absolute; inset: 0; overflow: hidden; opacity: 0; visibility: hidden;
+  transform: scale(1.025); transition: opacity .45s ease, transform .65s ease, visibility .45s;
+}
+.chem-slide.is-active { opacity: 1; visibility: visible; transform: scale(1); z-index: 1; }
+.chem-slide img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; }
+.chem-slide-shade {
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg,rgba(13,14,55,.92) 0%,rgba(24,24,83,.78) 42%,rgba(22,24,68,.18) 100%),
+              linear-gradient(0deg,rgba(12,12,40,.35),transparent 55%);
+}
+.chem-slide:nth-child(2) .chem-slide-shade { background: linear-gradient(90deg,rgba(14,34,75,.92),rgba(16,54,94,.66) 45%,rgba(12,30,54,.12)); }
+.chem-slide:nth-child(3) .chem-slide-shade { background: linear-gradient(90deg,rgba(37,18,75,.93),rgba(63,27,105,.68) 45%,rgba(36,20,70,.12)); }
+.chem-slide-copy {
+  position: absolute; left: clamp(24px,6vw,70px); top: 50%; transform: translateY(-46%);
+  z-index: 2; width: min(560px,66%); color: #fff;
+}
+.chem-kicker {
+  display: inline-flex; padding: 7px 12px; border-radius: 999px;
+  border: 1px solid rgba(255,255,255,.38); background: rgba(255,255,255,.13);
+  color: #ffe1b9; font-size: 11px; font-weight: 800; letter-spacing: .14em;
+}
+.chem-slide-copy h3 {
+  margin: 17px 0 12px; max-width: 13ch; font: 800 clamp(32px,5vw,58px)/1.02 var(--font-display);
+  letter-spacing: -.04em; text-wrap: balance;
+}
+.chem-slide-copy p { max-width: 48ch; margin: 0 0 22px; color: rgba(255,255,255,.88); font-size: clamp(14px,1.5vw,17px); }
+.chem-slide-cta {
+  display: inline-flex; align-items: center; gap: 12px; padding: 12px 18px; border-radius: 999px;
+  color: #241444; background: linear-gradient(110deg,#ffd36c,#ff9b59); text-decoration: none;
+  font: 700 14px var(--font-display); box-shadow: 0 10px 26px rgba(0,0,0,.18);
+}
+.chem-slide-cta:hover { filter: brightness(1.06); transform: translateY(-1px); }
+.chem-photo-credit {
+  display: block; width: fit-content; margin-top: 16px; color: rgba(255,255,255,.72);
+  font-size: 10px; text-decoration: underline; text-underline-offset: 3px;
+}
+.chem-carousel-controls {
+  position: absolute; z-index: 3; right: 24px; bottom: 22px;
+  display: flex; align-items: center; gap: 12px; padding: 8px 10px;
+  border: 1px solid rgba(255,255,255,.24); border-radius: 999px;
+  background: rgba(13,14,48,.54); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+}
+.chem-carousel-arrow {
+  width: 36px; height: 36px; display: grid; place-items: center; padding: 0;
+  border: 1px solid rgba(255,255,255,.28); border-radius: 50%; color: #fff;
+  background: rgba(255,255,255,.12); cursor: pointer; font: 26px/1 var(--font-body);
+}
+.chem-carousel-arrow:hover { background: rgba(255,255,255,.28); }
+.chem-carousel-dots { display: flex; align-items: center; gap: 7px; }
+.chem-carousel-dots button {
+  width: 8px; height: 8px; padding: 0; border: 0; border-radius: 99px;
+  background: rgba(255,255,255,.48); cursor: pointer; transition: width .2s ease, background .2s ease;
+}
+.chem-carousel-dots button.is-active { width: 23px; background: #ffc66b; }
+.chem-carousel-count { min-width: 42px; color: rgba(255,255,255,.82); font: 700 10px var(--font-body); font-variant-numeric: tabular-nums; }
+@media (max-width: 760px) {
+  .chem-carousel { border-radius: 22px; }
+  .chem-carousel-track { min-height: 470px; height: min(570px, 125vw); }
+  .chem-slide img { object-position: 58% center; }
+  .chem-slide-shade,
+  .chem-slide:nth-child(2) .chem-slide-shade,
+  .chem-slide:nth-child(3) .chem-slide-shade {
+    background: linear-gradient(0deg,rgba(12,13,48,.94) 0%,rgba(20,23,67,.72) 48%,rgba(18,22,58,.08) 100%);
+  }
+  .chem-slide-copy { left: 22px; right: 22px; top: auto; bottom: 82px; transform: none; width: auto; }
+  .chem-slide-copy h3 { max-width: 12ch; font-size: clamp(32px,8vw,43px); }
+  .chem-slide-copy p { max-width: 36ch; font-size: 14px; }
+  .chem-slide-cta { padding: 11px 15px; }
+  .chem-photo-credit { margin-top: 11px; }
+  .chem-carousel-controls { right: 13px; bottom: 13px; gap: 8px; padding: 6px 8px; }
+  .chem-carousel-arrow { width: 32px; height: 32px; }
+}
+@media (max-width: 380px) {
+  .chem-carousel-track { min-height: 490px; }
+  .chem-slide-copy { left: 18px; right: 18px; bottom: 80px; }
+  .chem-slide-copy h3 { font-size: 31px; }
+  .chem-carousel-controls { right: 9px; bottom: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chem-slide, .chem-carousel-dots button { transition: none; }
+}
