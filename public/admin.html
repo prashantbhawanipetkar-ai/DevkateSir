@@ -378,7 +378,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
   /* ---------- reading a video file in the browser: length and a cover picture ---------- */
   function inspectVideo(file) {
     return new Promise(function (resolve, reject) {
-      var match = /\\.([^.]+)$/.exec(file && file.name || ""), ext = match ? match[1].toLowerCase() : "";
+      var match = /\.([^.]+)$/.exec(file && file.name || ""), ext = match ? match[1].toLowerCase() : "";
       if (["mp4", "m4v", "webm", "mov"].indexOf(ext) === -1) {
         var shown = ext ? "." + ext.toUpperCase() : "This file";
         reject(new Error(shown + " is not a supported video format. Choose an MP4 (H.264), WebM or MOV video. JPG, PNG and WEBP files are images, not videos."));
