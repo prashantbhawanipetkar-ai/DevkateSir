@@ -378,6 +378,12 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
   /* ---------- reading a video file in the browser: length and a cover picture ---------- */
   function inspectVideo(file) {
     return new Promise(function (resolve, reject) {
+      var match = /\\.([^.]+)$/.exec(file && file.name || ""), ext = match ? match[1].toLowerCase() : "";
+      if (["mp4", "m4v", "webm", "mov"].indexOf(ext) === -1) {
+        var shown = ext ? "." + ext.toUpperCase() : "This file";
+        reject(new Error(shown + " is not a supported video format. Choose an MP4 (H.264), WebM or MOV video. JPG, PNG and WEBP files are images, not videos."));
+        return;
+      }
       var url = URL.createObjectURL(file), v = document.createElement("video"), finished = false;
       v.muted = true; v.preload = "metadata"; v.playsInline = true;
       function end(r, err) { if (finished) return; finished = true; clearTimeout(timer); URL.revokeObjectURL(url); err ? reject(err) : resolve(r); }
@@ -403,6 +409,7 @@ input:focus, textarea:focus, select:focus { outline: none; border-color: var(--a
     var ti = input("text", "", 160), de = el("textarea"); de.maxLength = 2000; de.placeholder = "What does this lesson cover?";
     var lg = select(LANG_OPTS, ""), ty = select(TYPE_OPTS, "Theory");
     f.appendChild(field("u-file", "Video file from your computer (MP4 is best)", fi));
+    f.appendChild(el("p", "hint", "Add a topic first, select it, then upload a video to that topic. Supported video formats: MP4 (H.264), WebM and MOV. JPG, PNG and WEBP are image files, not videos."));
     f.appendChild(field("u-title", "Title", ti)); f.appendChild(field("u-desc", "Description", de));
     var r = el("div", "row2"); r.appendChild(field("u-lang", "Language", lg)); r.appendChild(field("u-type", "Type", ty)); f.appendChild(r);
     fi.addEventListener("change", function () { if (fi.files[0] && !ti.value) ti.value = fi.files[0].name.replace(/\.[^.]+$/, "").replace(/[_-]+/g, " ").trim(); });
