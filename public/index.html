@@ -281,6 +281,7 @@ button.vcard { font: inherit; color: inherit; text-align: left; cursor: pointer;
  .install-copy span { font-size:11px; }
 }
 </style>
+<link rel="stylesheet" href="/mobile.css">
 </head>
 <body>
 
@@ -380,6 +381,7 @@ button.vcard { font: inherit; color: inherit; text-align: left; cursor: pointer;
     <div class="contact" id="contact-box"></div>
   </section>
 
+  <a class="whatsapp-float" id="whatsapp-float" href="#" target="_blank" rel="noopener" aria-label="Message Devkatte Sir on WhatsApp" hidden><span class="whatsapp-float-icon" aria-hidden="true">✆</span><span>Ask Sir</span></a>
   <footer class="foot">
     <span id="foot-left"></span>
     <span><a href="/admin">Teacher login</a></span>
@@ -453,6 +455,14 @@ button.vcard { font: inherit; color: inherit; text-align: left; cursor: pointer;
       });
       rb.appendChild(cp); c.appendChild(rb); cb.appendChild(c);
     });
+    var quickWhatsApp = $("whatsapp-float");
+    var quickPhone = s.phone1 || s.phone2;
+    if (quickWhatsApp && quickPhone) {
+      quickWhatsApp.href = waLink(quickPhone) + "?text=" + encodeURIComponent("Hello Sir, I have a Chemistry doubt.");
+      quickWhatsApp.hidden = false;
+    } else if (quickWhatsApp) {
+      quickWhatsApp.hidden = true;
+    }
     $("foot-left").textContent = "© " + new Date().getFullYear() + " " + s.name;
   }
 
@@ -467,10 +477,17 @@ button.vcard { font: inherit; color: inherit; text-align: left; cursor: pointer;
     sec.hidden = false;
     all.forEach(function (x) {
       var b = el("button", "vcard"); b.type = "button";
-      if (x.v.thumb) { var im = el("img"); im.src = x.v.thumb; im.alt = ""; im.loading = "lazy"; b.appendChild(im); } else b.appendChild(el("div", "ph"));
+      var media = el("div", "vthumb");
+      if (x.v.thumb) { var im = el("img"); im.src = x.v.thumb; im.alt = ""; im.loading = "lazy"; media.appendChild(im); } else media.appendChild(el("div", "ph"));
+      media.appendChild(el("span", "vplay", "▶"));
+      b.appendChild(media);
       var body = el("div", "vbody");
+      var badges = el("div", "vbadges");
+      badges.appendChild(el("span", "class-badge", x.t.cls + " Chemistry"));
+      if (x.v.dur) badges.appendChild(el("span", "duration-badge", x.v.dur));
+      body.appendChild(badges);
       body.appendChild(el("div", "vtitle", x.v.title));
-      body.appendChild(el("div", "vmeta", [x.t.cls + " · " + x.t.title, x.v.dur].filter(Boolean).join(" · ")));
+      body.appendChild(el("div", "vmeta", x.t.title));
       b.appendChild(body);
       b.addEventListener("click", function () { openVideo(x.t, x.v); });
       box.appendChild(b);
