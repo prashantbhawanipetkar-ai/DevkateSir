@@ -328,12 +328,45 @@ button.vcard { font: inherit; color: inherit; text-align: left; cursor: pointer;
         <a class="btn glass" id="hero-channel" href="#" target="_blank" rel="noopener" hidden>Watch on YouTube</a>
       </div>
     </div>
-    <dl class="facts">
-      <div><dt>Classes</dt><dd>11th, 12th</dd></div>
-      <div><dt>Subject</dt><dd>Chemistry</dd></div>
-      <div><dt>Languages</dt><dd>English, Hindi, Marathi</dd></div>
-      <div><dt>Teacher</dt><dd id="fact-cred">M.Sc. (Chemistry), B.Ed.</dd></div>
-    </dl>
+    <div class="stats-carousel" data-stats-carousel aria-label="About Devkatte Sir Chemistry" tabindex="0">
+      <div class="stats-stage">
+        <article class="stat-card stat-teal is-active" data-stat-slide aria-roledescription="slide" aria-label="1 of 4">
+          <span class="stat-card-kicker">LANGUAGES TAUGHT</span>
+          <div class="stat-card-value">3</div>
+          <div class="stat-card-footer">English <i>·</i> Hindi <i>·</i> Marathi</div>
+          <span class="stat-card-orbit" aria-hidden="true">अ आ A</span>
+        </article>
+        <article class="stat-card stat-violet" data-stat-slide aria-roledescription="slide" aria-label="2 of 4" aria-hidden="true">
+          <span class="stat-card-kicker">CLASSES COVERED</span>
+          <div class="stat-card-value">11<small>th &amp; 12th</small></div>
+          <div class="stat-card-footer">Higher secondary Chemistry</div>
+          <span class="stat-card-orbit" aria-hidden="true">⚛</span>
+        </article>
+        <article class="stat-card stat-coral" data-stat-slide aria-roledescription="slide" aria-label="3 of 4" aria-hidden="true">
+          <span class="stat-card-kicker">YOUR CHEMISTRY TEACHER</span>
+          <div class="stat-card-value stat-degree">M.Sc.</div>
+          <div class="stat-card-footer">Devkatte Pandurang Vitthalrao · B.Ed.</div>
+          <span class="stat-card-orbit" aria-hidden="true">✦</span>
+        </article>
+        <article class="stat-card stat-blue" data-stat-slide aria-roledescription="slide" aria-label="4 of 4" aria-hidden="true">
+          <span class="stat-card-kicker">LEARN AT YOUR PACE</span>
+          <div class="stat-card-value">24/7</div>
+          <div class="stat-card-footer">Topic-wise lessons, in order</div>
+          <span class="stat-card-orbit" aria-hidden="true">⌁</span>
+        </article>
+      </div>
+      <div class="stats-controls" aria-label="Carousel controls">
+        <button class="stats-arrow" type="button" data-stat-prev aria-label="Previous card">‹</button>
+        <div class="stats-dots" aria-label="Choose a card">
+          <button type="button" data-stat-dot="0" aria-label="Show languages card" aria-pressed="true"></button>
+          <button type="button" data-stat-dot="1" aria-label="Show classes card" aria-pressed="false"></button>
+          <button type="button" data-stat-dot="2" aria-label="Show teacher card" aria-pressed="false"></button>
+          <button type="button" data-stat-dot="3" aria-label="Show learning anytime card" aria-pressed="false"></button>
+        </div>
+        <span class="stats-count" data-stat-count aria-live="polite">01 / 04</span>
+        <button class="stats-arrow" type="button" data-stat-next aria-label="Next card">›</button>
+      </div>
+    </div>
   </section>
 
   <section class="chemistry-showcase" id="chemistry-showcase" aria-labelledby="showcase-title">
@@ -741,6 +774,7 @@ button.vcard { font: inherit; color: inherit; text-align: left; cursor: pointer;
 })();
 </script>
 
+<script src="/stats-carousel.js" defer></script>
 <script src="/chemistry-carousel.js" defer></script>
 <script src="/pwa.js" defer></script>
 </body>
