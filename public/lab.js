@@ -122,7 +122,7 @@ if("ResizeObserver" in window)new ResizeObserver(sizeMolecule).observe(canvas);e
 
 /* Virtual simulations. */
 var phColors=["#B42632","#D63837","#E45D30","#EB8734","#E0B533","#C9CD47","#8FB750","#5FA44F","#3E988A","#3C91AD","#466AB4","#6256A6","#7944A0","#743A90","#5D287B"];
-function ph(){var p=Number($("ph-range").value),i=Math.round(p),type=p<7?"Acidic":p>7?"Basic":"Neutral";$("ph-number").textContent=p.toFixed(1);$("ph-type").textContent=type;$("ph-liquid").style.background=phColors[i];$("ph-fact").textContent="At 25°C this solution is "+type.toLowerCase()+". Approximate [H₃O⁺] for an ideal dilute solution: "+Math.pow(10,-p).toExponential(2)+" mol/L.";}
+function ph(){var p=Number($("ph-range").value),i=Math.round(p),type=p<7?"Acidic":p>7?"Basic":"Neutral";$("ph-number").textContent=p.toFixed(1);$("ph-type").textContent=type;$("ph-liquid").style.background=phColors[i];$("ph-fact").textContent="At 25°C this solution is "+type.toLowerCase()+". Hydrogen-ion activity (10⁻ᵖᴴ): "+Math.pow(10,-p).toExponential(2)+" (dimensionless).";}
 $("ph-range").oninput=ph;ph();
 var inputs=["bal-a","bal-b","bal-c"].map($);
 function balancedData(){var v=inputs.map(function(x){return Number(x.value);});if(v.some(function(n){return !Number.isInteger(n)||n<1||n>12;}))return null;return {a:v[0],b:v[1],c:v[2],H:[2*v[0],2*v[2]],O:[2*v[1],v[2]]};}

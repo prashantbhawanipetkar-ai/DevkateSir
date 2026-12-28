@@ -13,7 +13,7 @@ function percent(r){return r.done?100:r.duration>0?Math.max(0,Math.min(99,Math.r
 function all(){var a=[];library.forEach(function(t){(t.videos||[]).forEach(function(v){if(v.src)a.push({t:t,v:v,r:record(t,v)});});});return a;}
 function timeLabel(sec){var s=Math.max(0,Math.floor(sec||0));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");}
 function button(txt,callback,cls){var b=el("button",cls||"study-btn",txt);b.type="button";b.addEventListener("click",callback);return b;}
-function lessonRow(x){var b=button("",function(){openLesson(x.t,x.v);},"study-lesson");var c=el("span","study-lesson-main");c.appendChild(el("strong",null,title(x.t,x.v)));c.appendChild(el("small",null,x.t.cls+" · "+(x.r.done?"Completed":x.r.time>0?"Resume at "+timeLabel(x.r.time):"Saved lesson")));b.appendChild(c);b.appendChild(el("span","study-lesson-arrow","→"));return b;}
+function lessonRow(x){var b=button("",function(){openLesson(x.t,x.v);},"study-lesson");var c=el("span","study-lesson-main");c.appendChild(el("strong",null,title(x.t,x.v)));c.appendChild(el("small",null,x.t.cls+" · "+(x.r.done?"Completed":x.r.time>0?"Resume at "+timeLabel(x.r.time) :x.r.saved?"Saved lesson":"Start lesson")));b.appendChild(c);b.appendChild(el("span","study-lesson-arrow","→"));return b;}
 function renderDesk(){
  var box=document.getElementById("study-dynamic");if(!box)return;
  var data=all(),done=data.filter(function(x){return x.r.done;}).length,saved=data.filter(function(x){return x.r.saved;});
@@ -25,7 +25,7 @@ function renderDesk(){
  var track=el("progress","study-progress");track.max=Math.max(1,data.length);track.value=done;track.setAttribute("aria-label","Overall lesson completion");box.appendChild(track);
  var resume=el("div","study-resume");
  if(recent){resume.appendChild(el("span","study-label","Continue watching"));resume.appendChild(lessonRow(recent));}
- else {resume.appendChild(el("span","study-label","Your next lesson"));if(data.length){var next=data.find(function(x){return !x.r.done;})||data[0];resume.appendChild(lessonRow(next));}else resume.appendChild(el("p","study-sub","Your progress will appear when lecture videos are available."));}
+ else {resume.appendChild(el("span","study-label",data.length&&done===data.length?"Revisit a lesson":"Your next lesson"));if(data.length){var next=data.find(function(x){return !x.r.done;})||data[0];resume.appendChild(lessonRow(next));}else resume.appendChild(el("p","study-sub","Your progress will appear when lecture videos are available."));}
  box.appendChild(resume);
  var list=el("div","study-saved");list.appendChild(el("span","study-label","Bookmarks"));
  if(saved.length)saved.forEach(function(x){list.appendChild(lessonRow(x));});else list.appendChild(el("p","study-sub","Save a lecture using the bookmark button beside its player."));
