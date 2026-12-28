@@ -167,3 +167,18 @@ section[id]:not(.hero) > .h2::after,.showcase-heading .h2::after { background:va
 }
 @media (max-width:380px) { .hero { padding:23px 17px; } .theme-toggle { gap:5px; } .tile .name { font-size:15px; } .atom-caption { font-size:10px; } }
 @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
+
+/* High-resolution gallery art direction: leave the right hand photo area clear. */
+.chem-slide img { object-position: 50% 42%; }
+.chem-slide:first-child img { object-position: 66% 40%; }
+.chem-slide:nth-child(2) img { object-position: 55% 48%; }
+.chem-slide:nth-child(3) img { object-position: 75% 45%; }
+@media (min-width: 801px) {
+  .chem-slide-shade,.chem-slide:nth-child(2) .chem-slide-shade,.chem-slide:nth-child(3) .chem-slide-shade { background: linear-gradient(90deg,rgba(17,25,35,.98) 0%,rgba(17,25,35,.88) 31%,rgba(17,25,35,.54) 49%,rgba(17,25,35,.08) 78%,rgba(17,25,35,.06) 100%); }
+  .chem-slide-copy { width: min(520px,43%); }
+}
+@media (max-width: 800px) {
+  .chem-slide-copy { left: 22px; right: 22px; top: auto; bottom: 82px; transform: none; width: auto; }
+  .chem-slide-shade,.chem-slide:nth-child(2) .chem-slide-shade,.chem-slide:nth-child(3) .chem-slide-shade { background: linear-gradient(0deg,rgba(17,25,35,.98),rgba(17,25,35,.88) 30%,rgba(17,25,35,.53) 50%,rgba(17,25,35,.07) 77%,transparent 100%); }
+}
+@media (max-width:380px) { .chem-slide-copy { left:18px;right:18px;bottom:80px; } }
