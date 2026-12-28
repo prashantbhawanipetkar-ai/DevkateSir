@@ -1,6 +1,6 @@
 /* Small offline shell for the public Chemistry website.
    Lesson data and videos stay network-only so old content is never shown as current. */
-const CACHE_NAME = "devkatte-chemistry-shell-v3";
+const CACHE_NAME = "devkatte-chemistry-shell-v4";
 const SHELL_FILES = [
   "/",
   "/manifest.webmanifest",
@@ -8,6 +8,11 @@ const SHELL_FILES = [
   "/chemistry-experience.css",
   "/cobalt-copper.css",
   "/cobalt-copper.js",
+  "/study.css",
+  "/study.js",
+  "/lab",
+  "/lab.css",
+  "/lab.js",
   "/chemistry-carousel.js",
   "/pwa.js",
   "/icons/icon-192.png",
@@ -44,17 +49,18 @@ self.addEventListener("fetch", (event) => {
   if (url.pathname.startsWith("/api/") || url.pathname.startsWith("/admin")) return;
 
   if (request.mode === "navigate") {
-    if (url.pathname !== "/" && url.pathname !== "/index.html") return;
+    if (!["/","/index.html","/lab","/lab.html"].includes(url.pathname)) return;
+    const page = url.pathname.startsWith("/lab") ? "/lab" : "/";
     event.respondWith(
       fetch(request)
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put("/", copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put(page, copy));
           }
           return response;
         })
-        .catch(() => caches.match("/"))
+        .catch(() => caches.match(page))
     );
     return;
   }
