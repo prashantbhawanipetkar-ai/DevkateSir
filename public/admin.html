@@ -227,6 +227,123 @@ h1,h2,h3{letter-spacing:-.035em;line-height:1.2}
 @media(max-width:380px){.bar .brand-title{font-size:14px;}.pane-btn{padding:9px 8px;}.pane-btn svg{display:none;}.metrics{gap:8px;}.metric{padding:10px;}.review-row{align-items:flex-start;}.btn.small{padding-inline:8px;}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;}}
 
+
+/* Responsive teacher workspace: full-width desktop shell, compact phone navigation. */
+:root{--admin-header-height:70px}
+body{margin:0;padding:0}
+.wrap{max-width:none;width:100%;margin:0;padding-bottom:0}
+.loginbox{width:calc(100% - 32px);margin-inline:auto}
+.bar{margin:0;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar-in{max-width:none;width:100%}
+.admin-shell{min-width:0}
+.admin-main{min-width:0;max-width:none;width:100%}
+.mobile-nav-title{display:none}
+@media(min-width:761px){
+  html{scroll-padding-top:calc(var(--admin-header-height) + 16px)}
+  .bar{height:var(--admin-header-height);display:flex;align-items:center;padding:0 clamp(20px,2.1vw,36px)}
+  .bar-in{flex-wrap:nowrap}
+  .admin-shell{
+    display:grid;grid-template-columns:clamp(198px,16vw,272px) minmax(0,1fr);
+    gap:0;padding-top:0;align-items:stretch;
+    min-height:calc(100vh - var(--admin-header-height));
+    min-height:calc(100dvh - var(--admin-header-height))
+  }
+  .panes{
+    position:sticky;top:var(--admin-header-height);align-self:start;
+    display:flex;flex-direction:column;gap:6px;min-width:0;margin:0;
+    height:calc(100vh - var(--admin-header-height));height:calc(100dvh - var(--admin-header-height));
+    border:0;border-right:1px solid var(--line);border-radius:0;
+    padding:22px 13px 16px;overflow-y:auto;background:var(--surface)
+  }
+  .panes .nav-label{padding:4px 12px 12px;color:var(--muted)}
+  .pane-btn{width:100%;max-width:none;justify-content:flex-start;min-height:46px;padding:12px;gap:11px}
+  .side-note{margin:auto 12px 0;padding-top:12px}
+  .admin-main{padding:clamp(16px,1.8vw,30px) clamp(16px,2vw,36px) 32px}
+  .overview-welcome{min-height:150px;padding:clamp(20px,2vw,32px);align-items:center;gap:20px}
+  .overview-welcome h2{font-size:clamp(30px,3.2vw,44px);margin:5px 0 7px}
+  .overview-welcome p{max-width:72ch;font-size:14px}
+  .overview-welcome .welcome-date{font-size:12px}
+  .metrics{margin:14px 0;gap:12px}
+  .metric{min-height:110px;padding:14px;gap:6px}
+  .metric strong{font-size:32px}
+  .overview-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);align-items:start;gap:14px}
+  .overview-grid .box{padding:20px}
+  .overview-grid .box h2{font-size:20px}
+  .overview-grid .hint{margin:3px 0 9px}
+  .class-row{padding:10px 0}
+  .class-row p{margin:4px 0 5px}
+  .class-row progress{display:block;height:7px;margin:6px 0}
+  .class-row:last-child{padding-bottom:0}
+  .review-row{padding:10px 0}
+  .quick-links{margin-top:14px;gap:12px}
+  .quick-links button,.quick-links a{min-height:76px;padding:12px 14px;justify-content:center}
+  .page-head{margin:1px 0 16px}
+  .tlist{max-height:calc(100dvh - 350px);min-height:90px}
+  .guide-grid{align-items:start}
+  #site .box{max-width:min(100%,1000px)!important}
+}
+@media(min-width:1024px){
+  .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .cols{grid-template-columns:minmax(250px,.68fr) minmax(0,1.32fr);align-items:start}
+}
+@media(min-width:1360px){
+  .admin-shell{grid-template-columns:clamp(236px,14vw,280px) minmax(0,1fr)}
+  .panes{padding-inline:16px}
+  .cols{grid-template-columns:minmax(300px,340px) minmax(0,1fr)}
+  .metric{padding:16px 20px;min-height:116px}
+}
+@media(min-width:761px) and (max-width:1023px){
+  .overview-welcome{align-items:flex-start;flex-direction:column;gap:14px}
+  .overview-grid,.guide-grid{grid-template-columns:minmax(0,1fr)}
+  .quick-links{grid-template-columns:minmax(0,1fr)}
+  .quick-links button,.quick-links a{min-height:64px}
+}
+@media(min-width:1024px) and (max-height:820px){
+  :root{--admin-header-height:64px}
+  .admin-main{padding-top:16px}
+  .overview-welcome{min-height:136px;padding:19px 24px}
+  .overview-welcome h2{font-size:36px}
+  .metrics{margin:12px 0;gap:10px}
+  .metric{min-height:100px;padding:12px 14px}
+  .overview-grid .box{padding:16px 18px}
+  .class-row{padding:8px 0}
+  .quick-links{margin-top:12px}
+}
+@media(max-width:760px){
+  .bar{padding:10px max(12px,env(safe-area-inset-right,0px)) 10px max(12px,env(safe-area-inset-left,0px))}
+  .admin-shell{display:flex;flex-direction:column;gap:0;padding:10px 0 0;min-height:0}
+  .panes{
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:static;
+    gap:4px;margin:0 12px 14px;padding:5px;overflow:visible;min-width:0;border-radius:10px
+  }
+  .pane-btn{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;width:100%;min-width:0;white-space:nowrap;gap:4px;
+    min-height:57px;padding:7px 2px;border-radius:7px;font-size:11px
+  }
+  .pane-btn svg{display:block;width:19px;height:19px}
+  .desktop-nav-title{display:none}
+  .mobile-nav-title{display:inline}
+  .admin-main{padding:0 12px 26px}
+  .overview-welcome{min-height:0;border-radius:12px;padding:21px 18px;gap:16px}
+  .overview-welcome h2{font-size:32px}
+  .overview-welcome .btn{width:100%;min-height:44px}
+  .metrics{gap:9px;margin:12px 0}
+  .metric{min-height:105px;padding:12px;gap:5px}
+  .overview-grid{gap:12px}
+  .overview-grid .box{padding:16px}
+  .class-row{padding:12px 0}
+  .quick-links{gap:9px;margin-top:12px}
+  .review-row .btn{min-height:40px}
+  .tlist{max-height:260px;min-height:0}
+  .page-head{margin:0 0 14px}
+}
+@media(max-width:375px){
+  .panes{margin-inline:8px;gap:3px;padding:4px}
+  .pane-btn{font-size:10px}
+  .admin-main{padding-inline:10px}
+}
+
 </style>
 </head>
 <body>
@@ -252,7 +369,7 @@ h1,h2,h3{letter-spacing:-.035em;line-height:1.2}
       </div>
     </div></header>
 
-    <div class="admin-shell"><nav class="panes" aria-label="Dashboard sections"><div class="nav-label">Workspace</div><button class="pane-btn" id="pane-overview" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/></svg>Overview</button><button class="pane-btn" id="pane-lessons" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 6 4-6 4z"/></svg>Lecture library</button><button class="pane-btn" id="pane-site" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg>Website details</button><button class="pane-btn" id="pane-guide" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4zM20 5h-3a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h3z"/></svg>Recording guide</button><p class="side-note">Manage teaching content without student accounts.</p></nav><main class="admin-main"><section id="overview" aria-label="Teacher overview"><div class="overview-welcome"><div><div class="welcome-date" id="welcome-date"></div><h2>Welcome back, Sir.</h2><p>Manage the lecture library, prepare your next lesson and see what students can access.</p></div><button type="button" class="btn warm" id="overview-upload">+ Upload lecture</button></div><div class="metrics" id="overview-metrics" aria-label="Content totals"></div><div class="overview-grid"><section class="box"><h2>Class coverage</h2><p class="hint">Current library by class — not syllabus completion.</p><div id="overview-classes"></div></section><section class="box"><h2>Content to review</h2><p class="hint">Find empty chapters, hidden topics or lesson details to improve.</p><div id="overview-review"></div></section></div><div class="quick-links" aria-label="Quick actions"><button type="button" class="btn ghost" id="overview-topic"><strong>+ Create a topic</strong><small>Organise a new chapter for your class</small></button><button type="button" class="btn ghost" id="overview-guide"><strong>Recording guide</strong><small>Prepare and record your next lecture</small></button><a class="btn ghost" href="/lab" target="_blank" rel="noopener"><strong>Open Chemistry Lab ↗</strong><small>View the student practice tools</small></a></div></section>
+    <div class="admin-shell"><nav class="panes" aria-label="Dashboard sections"><div class="nav-label">Workspace</div><button class="pane-btn" id="pane-overview" aria-label="Overview" type="button" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/></svg><span class="desktop-nav-title">Overview</span><span class="mobile-nav-title" aria-hidden="true">Overview</span></button><button class="pane-btn" id="pane-lessons" aria-label="Lecture library" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m10 8 6 4-6 4z"/></svg><span class="desktop-nav-title">Lecture library</span><span class="mobile-nav-title" aria-hidden="true">Lectures</span></button><button class="pane-btn" id="pane-site" aria-label="Website details" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg><span class="desktop-nav-title">Website details</span><span class="mobile-nav-title" aria-hidden="true">Website</span></button><button class="pane-btn" id="pane-guide" aria-label="Recording guide" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h7a3 3 0 0 1 3 3v13a3 3 0 0 0-3-3H4zM20 5h-3a3 3 0 0 0-3 3v13a3 3 0 0 1 3-3h3z"/></svg><span class="desktop-nav-title">Recording guide</span><span class="mobile-nav-title" aria-hidden="true">Guide</span></button><p class="side-note">Manage teaching content without student accounts.</p></nav><main class="admin-main"><section id="overview" aria-label="Teacher overview"><div class="overview-welcome"><div><div class="welcome-date" id="welcome-date"></div><h2>Welcome back, Sir.</h2><p>Manage the lecture library, prepare your next lesson and see what students can access.</p></div><button type="button" class="btn warm" id="overview-upload">+ Upload lecture</button></div><div class="metrics" id="overview-metrics" aria-label="Content totals"></div><div class="overview-grid"><section class="box"><h2>Class coverage</h2><p class="hint">Current library by class — not syllabus completion.</p><div id="overview-classes"></div></section><section class="box"><h2>Content to review</h2><p class="hint">Find empty chapters, hidden topics or lesson details to improve.</p><div id="overview-review"></div></section></div><div class="quick-links" aria-label="Quick actions"><button type="button" class="btn ghost" id="overview-topic"><strong>+ Create a topic</strong><small>Organise a new chapter for your class</small></button><button type="button" class="btn ghost" id="overview-guide"><strong>Recording guide</strong><small>Prepare and record your next lecture</small></button><a class="btn ghost" href="/lab" target="_blank" rel="noopener"><strong>Open Chemistry Lab ↗</strong><small>View the student practice tools</small></a></div></section>
     <section id="lessons" hidden><div class="page-head"><div><h2>Lecture library</h2><p>Choose a class, manage topics and organise lessons in order.</p></div><button id="library-add" class="btn" type="button">+ New topic</button></div>
       <div class="cols">
         <div class="box">
