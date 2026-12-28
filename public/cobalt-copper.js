@@ -29,6 +29,31 @@
     if (chosen !== "dark" && chosen !== "light") theme(event.matches ? "dark" : "light");
   });
 
+  // Keep the active navigation tab in step with the visible student section.
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav .links a[href^='#']"));
+  var anchors = links.map(function(link){return document.getElementById(link.hash.slice(1));});
+  var waiting = false;
+  function current() {
+    waiting=false;
+    var cutoff = Math.max(100,window.innerHeight*.27), active = -1;
+    anchors.forEach(function(section,i){
+      if(section && section.getBoundingClientRect().top <= cutoff) active = i;
+    });
+    var latest=document.getElementById("latest");
+    if(latest && !latest.hidden && latest.getBoundingClientRect().top <= cutoff && active<1) active=1;
+    if(window.innerHeight+window.scrollY >= document.documentElement.scrollHeight-3) active=anchors.length-1;
+    links.forEach(function(link,i){
+      if(i===active) link.setAttribute("aria-current","location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  function onMove(){if(!waiting){waiting=true;requestAnimationFrame(current);}}
+  window.addEventListener("scroll",onMove,{passive:true});
+  window.addEventListener("resize",onMove);
+  window.addEventListener("hashchange",onMove);
+  window.addEventListener("load",onMove);
+  current();
+
   var canvas = document.getElementById("atom-canvas");
   var pause = document.getElementById("motion-toggle");
   var stage = document.getElementById("atom-stage");
@@ -107,10 +132,4 @@
   if("IntersectionObserver" in window)new IntersectionObserver(function(entries){visible=entries[0].isIntersecting;if(visible)schedule();else stop();},{threshold:0.01}).observe(stage);
   document.addEventListener("visibilitychange",function(){if(document.hidden)stop();else schedule();});
   size();updateButton();schedule();
-  var links=Array.prototype.slice.call(document.querySelectorAll(".nav .links a"));
-  function current(){
-    var hash=location.hash || "#topics";
-    links.forEach(function(a){if(a.getAttribute("href")===hash)a.setAttribute("aria-current","location");else a.removeAttribute("aria-current");});
-  }
-  window.addEventListener("hashchange",current);current();
 })();
