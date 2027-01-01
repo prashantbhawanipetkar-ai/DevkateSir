@@ -140,3 +140,8 @@ h1{font-size:clamp(40px,6vw,74px)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 .period-table{grid-template-rows:16px}.group-marker{text-align:center;color:var(--muted);font-size:10px;font-weight:600;line-height:16px}.period-table.list-view{grid-template-rows:none}.list-view .group-marker{display:none}
+
+
+/* Reserve space before lab.js creates the periodic table. Mobile defaults to list mode. */
+#period-table:empty { min-height: 493px; }
+@media(max-width:599px) { #period-table:empty { min-height: max(493px, 100vh); } }

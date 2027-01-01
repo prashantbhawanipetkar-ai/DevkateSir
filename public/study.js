@@ -19,6 +19,7 @@ function renderDesk(){
  var data=all(),done=data.filter(function(x){return x.r.done;}).length,saved=data.filter(function(x){return x.r.saved;});
  var recent=data.filter(function(x){return x.r.at&&!x.r.done&&x.r.time>0;}).sort(function(a,b){return b.r.at-a.r.at;})[0];
  box.replaceChildren();
+ box.removeAttribute("aria-busy");
  var stats=el("div","study-stats");
  [[done+" / "+data.length,"Lessons completed"],[saved.length,"Saved lessons"]].forEach(function(pair){var b=el("div","study-stat");b.appendChild(el("strong",null,String(pair[0])));b.appendChild(el("span",null,pair[1]));stats.appendChild(b);});
  box.appendChild(stats);
@@ -72,3 +73,4 @@ function controls(t,v,media){if(!v.src)return null;
 }
 window.DevkatteStudy={title:title,id:id,record:record,mount:mount,refresh:refresh,update:update,bind:bind,complete:complete,controls:controls};
 })();
+

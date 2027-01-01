@@ -47,3 +47,9 @@
 @media(min-width:1000px){.install-card { padding:10px 16px; }.install-card .install-guide { display:none; }.install-card .install-guide:not([hidden]) { display:block; }.nav .links { gap:2px; }.nav .links a { padding:8px 9px; }}
 @media(min-width:801px) and (max-width:1100px){.study-lab-card{grid-template-columns:1fr;}.nav .links a{padding:7px 7px;font-size:12px}.brand{font-size:16px}.nav-in{gap:8px}}
 @media(max-width:800px){.nav .links .desktop-link{display:none}.study-heading{align-items:flex-start}.study-link{font-size:12px}.study-layout{grid-template-columns:1fr}.study-lab-card{grid-template-columns:1fr;gap:20px}.study-card,.study-lab-card{padding:18px}.study-lab-tiles a{grid-template-columns:44px minmax(0,1fr) auto}.study-stat strong{font-size:23px}.hero-youtube{justify-content:center}.hero .actions{gap:10px}}
+
+
+/* Reserve the learning summary while published lesson data is loading. */
+#study-dynamic { min-height: 205px; }
+@media(max-width:800px) { #study-dynamic { min-height: 116px; } }
+@media(max-width:380px) { #study-dynamic { min-height: 130px; } }

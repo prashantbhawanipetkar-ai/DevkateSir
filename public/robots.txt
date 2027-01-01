@@ -1,5 +1,7 @@
 User-agent: *
-Disallow: /admin
+Disallow: /admin/
 Disallow: /api/
+Allow: /api/library$
 
 Sitemap: https://devkatesir.vercel.app/sitemap.xml
+
